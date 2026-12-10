@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINO SHIBIYA STORE</title>
+<meta name="claude:search" content="An online shop website for genuine Japanese cosmetics and health and beauty products. Shoppers switch between Khmer, English and Japanese, browse by category, search, open product details, add items to a cart and send the order by Telegram. Dark charcoal soft-3D neumorphic design with raised rounded boxes, yellow buttons and a bottom tab bar, like a trading panel app, like a mobile shopping app.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1e1f22"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="KINO SHIBIYA">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: same soft 3D (neumorphic) look as the SGH EA Control panel, in dark mode
+   IDEA: raised charcoal boxes pressed out of one dark surface, lit by the shop's yellow
+   PICTURE: the shop's own logo girl set in a raised box, with soft extruded bottles
+   COLOUR/TYPE: charcoal #1e1f22, shop yellow #fecd04, white ink, brown #5a3416; Kantumruy Pro
+   LAYOUT: header, hero, pill categories + raised product boxes, steps, contact, bottom tab bar + cart */
+:root{color-scheme:dark;--bg:#1e1f22;--ink:#f5f2e8;--mut:#a3a095;--hi:#2b2c30;--lo:#111214;--y:#fecd04;--y2:#ffe36b;--yd:#a88500;--br:#5a3416;--pk:#ff6b8f;--up:#3ccf8a;
+--out:9px 9px 20px var(--lo),-9px -9px 20px var(--hi);--sm:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);--in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+body.ja{font-family:"Noto Sans JP","Kantumruy Pro",system-ui,sans-serif}
+.band{padding:clamp(18px,3vw,44px) max(4.5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3.2vw,34px)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.box{background:var(--bg);border-radius:30px;box-shadow:var(--out)}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--y);color:#1a1400;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sm);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--bg);color:var(--ink);box-shadow:var(--sm)}.btn.soft:active{box-shadow:var(--in)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.lg{width:58px;height:58px;border-radius:50%;overflow:hidden;box-shadow:var(--sm);flex:none;background:var(--y)}.lg img{width:100%;height:118%;object-fit:cover;object-position:top}
+.logo b{display:block;font-size:clamp(19px,2.8vw,26px);line-height:1.05}.logo small{color:var(--mut);font-size:14px}
+.pill{padding:6px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--sm);color:var(--up);font-weight:600;font-size:15px}
+.seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--in)}
+.seg button{min-height:40px;min-width:50px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--y);color:#1a1400;box-shadow:3px 3px 8px var(--lo)}
+@media(max-width:560px){.pill{display:none}}
+</style>
+<header class="band top" id="top" style="padding-bottom:6px"><div class="wrap">
+  <a class="logo" href="#top"><span class="lg"><img src="logo.png" alt="KINO SHIBIYA logo"></span>
+    <span><b>KINO SHIBIYA STORE</b><small>キノシビヤ · Health &amp; Beauty</small></span></a>
+  <span class="pill" data-i="genuine"></span>
+  <div class="seg" role="group" aria-label="Language"><button data-l="km">ខ្មែរ</button><button data-l="en">EN</button><button data-l="ja">日本</button></div>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px}
+.hl{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;justify-content:center}
+.wm{display:block;width:min(100%,340px);border-radius:20px;margin-bottom:18px;box-shadow:var(--sm)}
+.hl h1{font-size:clamp(28px,4.2vw,46px);font-weight:700}.hl h1 b{color:var(--y)}
+.hl p{color:var(--mut);font-size:17px;max-width:32em;margin:12px 0 0}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.soc{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}.soc a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--y);background:var(--bg);box-shadow:var(--sm)}.soc a:active{box-shadow:var(--in)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.stats div{padding:10px 12px;border-radius:22px;box-shadow:var(--in);text-align:center}.stats b{display:block;font-size:22px;color:var(--y)}.stats span{font-size:13px;color:var(--mut)}
+.stage{display:contents}
+.hr{position:relative;padding:clamp(20px,3vw,30px);display:grid;place-items:center;min-height:320px}
+.hr .lgbig{display:block;width:min(78%,360px);border-radius:28px;box-shadow:var(--out)}
+.fl{position:absolute;width:78px;height:78px;border-radius:50%;background:var(--bg);box-shadow:var(--sm);display:grid;place-items:center}
+.fl svg{width:60%;height:60%}
+.f1{left:6%;bottom:9%}.f2{right:6%;top:9%}
+.tag3{position:absolute;right:6%;bottom:7%;padding:8px 16px;border-radius:999px;font-weight:600;color:var(--y);white-space:nowrap;box-shadow:var(--sm)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hr{order:-1;min-height:260px}.wm{display:none}}
+</style>
+<section class="band" style="padding-top:10px"><div class="wrap hero">
+  <div class="box hl">
+    <img class="wm" src="wordmark.png" alt="キノシビヤ KINO SHIBIYA STORE">
+    <h1 data-i="h1"></h1>
+    <p data-i="lead"></p>
+    <div class="cta"><a class="btn" href="#products" data-i="shop"></a><a class="btn soft" href="https://t.me/kinoshibiya369" data-i="ask"></a></div>
+    <div class="soc" id="soc"></div>
+    <div class="stats"><div><b>100%</b><span data-i="s1"></span></div><div><b>🇯🇵</b><span data-i="s2"></span></div><div><b>PP</b><span data-i="s3"></span></div></div>
+  </div>
+  <div class="stage"><div class="box hr">
+    <img class="lgbig" src="logo.png" alt="KINO SHIBIYA Health &amp; Beauty">
+    <div class="fl f2" aria-hidden="true"><svg viewBox="0 0 70 120"><rect x="8" y="30" width="54" height="88" rx="16" fill="#f5f2e8"/><rect x="20" y="4" width="30" height="30" rx="7" fill="#fecd04"/></svg></div>
+    <div class="tag3">🇯🇵 100% Genuine</div>
+  </div></div>
+</div></section>
+
+<style>
+.ph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.search{width:100%;max-width:360px;min-height:48px;padding:8px 20px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink);font-size:16px}
+.cats{display:flex;gap:6px;padding:6px;border-radius:999px;box-shadow:var(--in);overflow-x:auto;margin:22px 0 26px;width:max-content;max-width:100%}
+.cats button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
+.cats button[aria-pressed=true]{background:var(--y);color:#1a1400;box-shadow:3px 3px 8px var(--lo)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px}
+.card{padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.ph2{border-radius:24px;aspect-ratio:1;display:grid;place-items:center;position:relative;background:var(--bg)!important;box-shadow:var(--in)}
+.ph2 svg{width:58%;height:58%;filter:drop-shadow(6px 6px 8px var(--lo))}
+.badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--y);color:#1a1400}
+.br{font-size:13px;color:var(--mut)}.card h3{font-size:17px;font-weight:600;line-height:1.3}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.pr b{font-size:24px;color:var(--y);white-space:nowrap}.pr b small{font-size:13px;margin-inline-start:3px;color:var(--mut)}
+.add{width:46px;height:46px;border-radius:50%;border:0;background:var(--y);color:#1a1400;font-size:24px;font-weight:700;line-height:1;box-shadow:var(--sm)}
+.add:active{transform:scale(.94)}
+.empty{color:var(--mut)}.note{font-size:13px;color:var(--mut);margin-top:18px}
+</style>
+<section class="band" id="products"><div class="wrap">
+  <div class="ph"><h2 data-i="pTitle"></h2><input class="search" id="q" type="search"></div>
+  <div class="cats" id="cats"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="sample"></p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.step{padding:20px;border-radius:26px}.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--y);color:#1a1400;font-size:19px;margin-bottom:12px;box-shadow:var(--sm)}
+.step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="how"><div class="wrap"><h2 data-i="hTitle"></h2><div class="steps" id="steps"></div></div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:clamp(22px,3vw,34px)}
+.clist{display:grid;gap:14px}
+.clist a{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 22px;border-radius:999px;box-shadow:var(--sm);color:var(--ink);text-decoration:none;background:var(--bg)}
+.clist a:active{box-shadow:var(--in)}
+.clist span{color:var(--ink);display:flex;align-items:center;gap:10px}.clist span svg{color:var(--y)}.clist b{white-space:nowrap;color:var(--y)}
+footer{padding:8px 16px 24px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap box ct">
+  <div><h2 data-i="cTitle"></h2><p style="color:var(--mut)" data-i="cLead"></p></div>
+  <div class="clist" id="clist"></div>
+</div></section>
+<footer><div class="soc" id="soc2" style="justify-content:center;margin-bottom:12px"></div>© 2026 KINO SHIBIYA STORE · キノシビヤ · Phnom Penh</footer>
+
+<style>
+.tabbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px;border-radius:32px;background:rgba(30,31,34,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--out);z-index:30}
+.tabbar a,.tabbar button{display:grid;justify-items:center;gap:2px;padding:6px 0;border:0;background:none;border-radius:24px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;position:relative}
+.tabbar .on{color:var(--y);box-shadow:var(--in)}
+.tabbar svg{width:24px;height:24px}
+.cnt{position:absolute;top:2px;right:calc(50% - 22px);min-width:20px;height:20px;border-radius:10px;background:var(--y);color:#1a1400;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;font-style:normal}
+.cnt:empty{display:none}
+</style>
+<nav class="tabbar" id="tb">
+  <a href="#top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3Z"/></svg><span data-i="tHome"></span></a>
+  <a href="#products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i="tProd"></span></a>
+  <button type="button" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1.5 12h-11Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span data-i="tCart"></span><i class="cnt" id="cnt"></i></button>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4 3 11l7 2 2 7Z"/><path d="m10 13 4-4"/></svg><span data-i="tContact"></span></a>
+</nav>
+
+<style>
+dialog{max-width:540px;width:calc(100% - 24px);max-height:88vh;border:0;border-radius:30px;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.7);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 6px}
+.dh h3{font-size:20px}.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);box-shadow:var(--sm);color:var(--mut);font-size:22px}
+.db{padding:12px 22px 22px;display:grid;gap:14px}
+.db label{display:grid;gap:6px;font-size:15px;color:var(--mut)}
+.db input,.db textarea{min-height:48px;padding:10px 18px;border-radius:22px;border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink);font-size:16px}
+.det .ph2{max-width:260px;width:100%;margin:0 auto}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bg);box-shadow:var(--sm);font-size:20px;color:var(--ink)}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:22px;box-shadow:var(--in)}
+.line .nm{font-weight:600;font-size:15px}.line small{color:var(--mut)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:6px 4px}.tot b{color:var(--y)}
+.done{white-space:pre-wrap;border-radius:20px;box-shadow:var(--in);padding:14px;font-size:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+<dialog id="dlg"><form method="dialog"><div class="dh"><h3 id="dt"></h3><button class="x" value="cancel" aria-label="Close">×</button></div><div class="db" id="db"></div></form></dialog>
+
+<script>
+{
+const TG="kinoshibiya369";
+const SOC=[["tg","Telegram Group","https://t.me/KinoShibiyaStore","t.me/KinoShibiyaStore"],["tt","TikTok","https://www.tiktok.com/@kinoshibiya","@kinoshibiya"],["ig","Instagram","https://www.instagram.com/kino_shibiya","@kino_shibiya"],["fb","Facebook","https://www.facebook.com/share/1Dpuf5SGMf/","Page 1"],["fb","Facebook","https://www.facebook.com/share/1Dt7ttKgCN/","Page 2"]];
+const ICO={tg:'<path d="M21 4 3 11l7 2 2 7Z"/><path d="m10 13 4-4"/>',tt:'<path d="M14 3v11a4 4 0 1 1-4-4"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/>',ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',ph:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',fb:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'};
+const C={sk:{c1:"#fecd04",c2:"#5a3416"},sun:{c1:"#ffe36b",c2:"#f08a24"},mk:{c1:"#f6c9d7",c2:"#c2185b"},hr:{c1:"#cfe9d9",c2:"#2f8f5b"},hl:{c1:"#d6e4fa",c2:"#3a6fd8"}};
+const P=[
+ {id:1,cat:"sk",br:"Hada Labo",n:"Gokujyun Hyaluronic Lotion 170ml",p:12.5,hot:1,d:{km:"ទឹកថ្នាំបំប៉នស្បែក មានអាស៊ីត Hyaluronic ផ្តល់សំណើមជ្រៅ។",en:"Hydrating lotion with hyaluronic acid for deep moisture.",ja:"ヒアルロン酸配合でしっかり保湿する化粧水。"}},
+ {id:2,cat:"sk",br:"Melano CC",n:"Vitamin C Essence 20ml",p:13.9,hot:1,d:{km:"សេរ៉ូមវីតាមីន C ជួយឲ្យស្បែកភ្លឺ និងកាត់បន្ថយស្នាមខ្មៅ។",en:"Vitamin C essence for brighter skin and dark spots.",ja:"シミ・ニキビ跡に、ビタミンC美容液。"}},
+ {id:3,cat:"sk",br:"Senka",n:"Perfect Whip Facial Wash 120g",p:6.5,d:{km:"ហ្វូមលាងមុខពពុះក្រាស់ លាងស្អាតស្រាល។",en:"Rich-foam facial wash that cleans gently.",ja:"もっちり泡で優しく洗う洗顔フォーム。"}},
+ {id:4,cat:"sk",br:"Curel",n:"Intensive Moisture Cream 40g",p:19.9,d:{km:"ក្រែមសំណើមសម្រាប់ស្បែកស្ងួត និងប្រកាន់។",en:"Moisture cream for dry, sensitive skin.",ja:"乾燥性敏感肌のための潤浸保湿クリーム。"}},
+ {id:5,cat:"sun",br:"Biore UV",n:"Aqua Rich Watery Essence SPF50+",p:10.9,hot:1,d:{km:"ឡេការពារកម្តៅថ្ងៃ ស្រាល មិនស្អិត។",en:"Light, non-sticky sunscreen essence.",ja:"みずみずしく軽い日焼け止めエッセンス。"}},
+ {id:6,cat:"sun",br:"Skin Aqua",n:"Tone Up UV Essence SPF50+",p:9.9,d:{km:"ការពារកម្តៅថ្ងៃ និងធ្វើឲ្យស្បែកភ្លឺស្រស់។",en:"Sunscreen that also brightens skin tone.",ja:"肌色をトーンアップするUVエッセンス。"}},
+ {id:7,cat:"mk",br:"Canmake",n:"Marshmallow Finish Powder",p:11.5,d:{km:"ម្សៅគ្រប់មុខ ទន់រលោងដូចម៉ាស្មែលឡូ។",en:"Soft, smooth marshmallow-finish face powder.",ja:"マシュマロのようなふんわり肌に仕上げるパウダー。"}},
+ {id:8,cat:"mk",br:"Kate",n:"Lip Monster Lipstick",p:14.5,d:{km:"ក្រេមលាបមាត់ពណ៌ជាប់យូរ មិនស្ងួតបបូរមាត់។",en:"Long-lasting lipstick that keeps lips comfortable.",ja:"落ちにくく、唇にやさしいリップ。"}},
+ {id:9,cat:"hr",br:"Tsubaki",n:"Premium Repair Shampoo 490ml",p:12.9,d:{km:"សាប៊ូកក់សក់ ជួសជុលសក់ខូច ធ្វើឲ្យរលោង។",en:"Repairing shampoo for smooth, glossy hair.",ja:"ダメージを補修し、つややかな髪へ。"}},
+ {id:10,cat:"hl",br:"DHC",n:"Collagen Supplement 30 days",p:15.9,d:{km:"អាហារបំប៉នកូឡាជែន សម្រាប់ ៣០ ថ្ងៃ។",en:"Collagen supplement, 30-day pack.",ja:"30日分のコラーゲンサプリ。"}},
+ {id:11,cat:"hl",br:"Lion",n:"Eye Drops Smile 40EX",p:7.5,d:{km:"ថ្នាំដាក់ភ្នែក បំបាត់ភ្នែកអស់កម្លាំង។ សូមអានស្លាកមុនប្រើ។",en:"Eye drops for tired eyes. Read the label before use.",ja:"目の疲れに。使用前に説明書をお読みください。"}},
+ {id:12,cat:"sk",br:"Kose",n:"Sekkisei Lotion 200ml",p:29.9,d:{km:"ទឹកថ្នាំ Sekkisei ល្បីល្បាញ ធ្វើឲ្យស្បែកថ្លា។",en:"The classic Sekkisei lotion for clear skin.",ja:"透明感のある肌へ導く雪肌精の化粧水。"}}
+];
+const T={
+km:{genuine:"● ផលិតផលពិតពីជប៉ុន",h1:"គ្រឿងសំអាង <b>ជប៉ុនពិតៗ</b> ដល់ដៃអ្នក",lead:"KINO SHIBIYA នាំចូលផលិតផលថែស្បែក ការពារកម្តៅថ្ងៃ គ្រឿងតុបតែង និងសុខភាព ពីប្រទេសជប៉ុនផ្ទាល់ មកកម្ពុជា។",shop:"ទិញឥឡូវ",ask:"សួរតាម Telegram",s1:"ផលិតផលពិត",s2:"នាំចូលពីជប៉ុន",s3:"ដឹកជញ្ជូនភ្នំពេញ",pTitle:"ផលិតផល",search:"ស្វែងរក ម៉ាក ឬផលិតផល…",all:"ទាំងអស់",sk:"ថែស្បែក",sun:"ការពារកម្តៅថ្ងៃ",mk:"គ្រឿងតុបតែង",hr:"ថែសក់",hl:"សុខភាព",hot:"ពេញនិយម",none:"រកមិនឃើញផលិតផល",sample:"ផលិតផល និងតម្លៃខាងលើជាគំរូ — នឹងប្តូរជាផលិតផលពិតរបស់ហាង។",hTitle:"របៀបកម្ម៉ង់",s:[["ជ្រើសផលិតផល","ចុច + ដើម្បីដាក់ក្នុងកន្ត្រក។"],["ពិនិត្យកន្ត្រក","កែចំនួន ហើយមើលតម្លៃសរុប។"],["បំពេញព័ត៌មាន","ឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋានដឹក។"],["ផ្ញើតាម Telegram","ហាងនឹងបញ្ជាក់ និងដឹកជូនដល់ផ្ទះ។"]],cTitle:"ទំនាក់ទំនងហាង",cLead:"សួរព័ត៌មានផលិតផល ស្តុក ឬការដឹកជញ្ជូន តាម Telegram បានគ្រប់ពេល។",tHome:"ទំព័រដើម",tProd:"ផលិតផល",tCart:"កន្ត្រក",tContact:"ទំនាក់ទំនង",order:"កម្ម៉ង់តាម Telegram",group:"ចូល Telegram Group",add:"ដាក់ក្នុងកន្ត្រក",added:"បានដាក់ ✓",cart:"កន្ត្រករបស់អ្នក",empty:"កន្ត្រកទទេ",total:"សរុប",next:"បន្តកម្ម៉ង់",name:"ឈ្មោះ",phone:"លេខទូរស័ព្ទ",addr:"អាសយដ្ឋានដឹក",need:"សូមបំពេញឈ្មោះ លេខទូរស័ព្ទ និងអាសយដ្ឋាន",make:"បង្កើតការកម្ម៉ង់",doneT:"ចម្លងសារខាងក្រោម ហើយផ្ញើមកហាងតាម Telegram៖",copy:"ចម្លង",ok:"ចម្លងរួច ✓",tg:"ផ្ញើតាម Telegram",qty:"ចំនួន"},
+en:{genuine:"● Genuine Japanese products",h1:"Genuine <b>Japanese beauty</b>, delivered to you",lead:"KINO SHIBIYA imports skincare, sunscreen, makeup and health products straight from Japan to Cambodia.",shop:"Shop now",ask:"Ask on Telegram",s1:"Genuine",s2:"From Japan",s3:"Phnom Penh delivery",pTitle:"Products",search:"Search brand or product…",all:"All",sk:"Skincare",sun:"Sunscreen",mk:"Makeup",hr:"Hair care",hl:"Health",hot:"Popular",none:"No products found",sample:"Products and prices shown are samples — to be replaced with the shop's real items.",hTitle:"How to order",s:[["Pick products","Tap + to add to your cart."],["Check your cart","Change quantities and see the total."],["Fill in details","Name, phone and delivery address."],["Send on Telegram","The shop confirms and delivers to your door."]],cTitle:"Contact the shop",cLead:"Ask about products, stock or delivery on Telegram any time.",tHome:"Home",tProd:"Products",tCart:"Cart",tContact:"Contact",order:"Order on Telegram",group:"Join Telegram group",add:"Add to cart",added:"Added ✓",cart:"Your cart",empty:"Your cart is empty",total:"Total",next:"Continue",name:"Name",phone:"Phone",addr:"Delivery address",need:"Please fill in name, phone and address",make:"Create order",doneT:"Copy the message below and send it to the shop on Telegram:",copy:"Copy",ok:"Copied ✓",tg:"Send on Telegram",qty:"Qty"},
+ja:{genuine:"● 日本の正規品",h1:"<b>日本の本物コスメ</b>をお届け",lead:"キノシビヤは、スキンケア・日焼け止め・メイク・健康商品を日本から直接カンボジアへお届けします。",shop:"今すぐ購入",ask:"Telegramで質問",s1:"正規品",s2:"日本から直輸入",s3:"プノンペン配達",pTitle:"商品一覧",search:"ブランド・商品名で検索…",all:"すべて",sk:"スキンケア",sun:"日焼け止め",mk:"メイク",hr:"ヘアケア",hl:"ヘルスケア",hot:"人気",none:"商品が見つかりません",sample:"表示の商品・価格はサンプルです。実際の商品に差し替えます。",hTitle:"ご注文方法",s:[["商品を選ぶ","＋でカートに追加。"],["カートを確認","数量を変更し、合計を確認。"],["情報を入力","お名前・電話番号・お届け先。"],["Telegramで送信","お店が確認し、ご自宅へお届け。"]],cTitle:"お問い合わせ",cLead:"商品・在庫・配達のご質問はTelegramでお気軽にどうぞ。",tHome:"ホーム",tProd:"商品",tCart:"カート",tContact:"連絡",order:"Telegramで注文",group:"Telegramグループに参加",add:"カートに入れる",added:"追加しました ✓",cart:"カート",empty:"カートは空です",total:"合計",next:"注文へ進む",name:"お名前",phone:"電話番号",addr:"お届け先住所",need:"お名前・電話番号・住所を入力してください",make:"注文を作成",doneT:"下のメッセージをコピーし、Telegramでお店に送信してください：",copy:"コピー",ok:"コピーしました ✓",tg:"Telegramで送信",qty:"数量"}
+};
+let L="km",CAT="all",cart={};
+try{L=localStorage.getItem("kino-lang")||"km";cart=JSON.parse(localStorage.getItem("kino-cart")||"{}")}catch(e){}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>v.toFixed(2);
+const save=()=>{try{localStorage.setItem("kino-cart",JSON.stringify(cart))}catch(e){}};
+const art=p=>{const c=C[p.cat],k=p.id%3;return `<svg viewBox="0 0 100 100" aria-hidden="true">${k==0?`<rect x="30" y="28" width="40" height="64" rx="12" fill="#fff"/><rect x="40" y="10" width="20" height="20" rx="5" fill="${c.c2}"/><rect x="36" y="50" width="28" height="24" rx="6" fill="${c.c1}"/>`:k==1?`<rect x="20" y="52" width="60" height="40" rx="14" fill="#fff"/><rect x="16" y="40" width="68" height="16" rx="7" fill="${c.c2}"/><circle cx="50" cy="72" r="9" fill="${c.c1}"/>`:`<rect x="36" y="20" width="28" height="72" rx="10" fill="#fff"/><rect x="40" y="6" width="20" height="16" rx="4" fill="${c.c2}"/><rect x="40" y="44" width="20" height="30" rx="5" fill="${c.c1}"/>`}</svg>`};
+const count=()=>{const n=Object.values(cart).reduce((a,b)=>a+b,0);$("#cnt").textContent=n||""};
+function grid(){
+  const t=T[L],q=$("#q").value.trim().toLowerCase();
+  const list=P.filter(p=>(CAT=="all"||p.cat==CAT)&&(!q||(p.br+" "+p.n+" "+p.d[L]).toLowerCase().includes(q)));
+  $("#grid").innerHTML=list.length?list.map(p=>`<article class="card box" data-open="${p.id}"><div class="ph2" style="background:${C[p.cat].c1}">${p.hot?`<span class="badge">${t.hot}</span>`:""}${art(p)}</div><span class="br">${p.br} · ${t[p.cat]}</span><h3>${p.n}</h3><div class="pr"><b>${money(p.p)}<small>USD</small></b><button class="add" type="button" data-add="${p.id}" aria-label="${t.add}">+</button></div></article>`).join(""):`<p class="empty">${t.none}</p>`;
+}
+function render(){
+  const t=T[L];document.documentElement.lang=L;document.body.classList.toggle("ja",L=="ja");
+  document.querySelectorAll("[data-i]").forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.innerHTML=t[k]});
+  $("#q").placeholder=t.search;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==L));
+  $("#cats").innerHTML=["all","sk","sun","mk","hr","hl"].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c==CAT}">${t[c]}</button>`).join("");
+  $("#steps").innerHTML=t.s.map((s,i)=>`<div class="step box"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+  const ic=k=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+  $("#clist").innerHTML=`<a href="https://t.me/${TG}"><span>${ic("tg")} ${t.order}</span><b>@${TG}</b></a>`+`<a href="tel:0969666268"><span>${ic("ph")} ${t.phone}</span><b>096 966 6268</b></a>`+SOC.map(([k,n,u,h])=>`<a href="${esc(u)}"><span>${ic(k)} ${k=="tg"?t.group:esc(n)}</span><b>${esc(h)}</b></a>`).join("");
+  const sh=SOC.map(([k,n,u])=>`<a href="${esc(u)}" aria-label="${esc(n)}">${ic(k)}</a>`).join("");$("#soc2").innerHTML=sh;$("#soc").innerHTML=SOC.map(([k,n,u])=>`<a href="${esc(u)}" aria-label="${esc(n)}">${ic(k)}</a>`).join("");
+  grid();count();
+}
+function open(title,html){$("#dt").textContent=title;$("#db").innerHTML=html;if(!$("#dlg").open)$("#dlg").showModal()}
+function detail(id){const p=P.find(x=>x.id==id),t=T[L];
+  open(p.br,`<div class="det"><div class="ph2" style="background:${C[p.cat].c1}">${art(p)}</div></div><h3 style="font-size:20px">${p.n}</h3><p style="margin:0;color:var(--mut)">${p.d[L]}</p><div class="pr"><b>${money(p.p)}<small>USD</small></b><button class="btn pu" type="button" data-add="${p.id}" data-close>${t.add}</button></div>`)}
+function showCart(){const t=T[L],ids=Object.keys(cart).filter(k=>cart[k]>0);
+  if(!ids.length){open(t.cart,`<p style="color:var(--mut);margin:0">${t.empty}</p><a class="btn" href="#products" data-close>${t.shop}</a>`);return}
+  const tot=ids.reduce((a,k)=>a+P.find(p=>p.id==k).p*cart[k],0);
+  open(t.cart,ids.map(k=>{const p=P.find(x=>x.id==k);return `<div class="line"><div><div class="nm">${p.br} ${p.n}</div><small>${money(p.p)} USD</small></div><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="-">−</button><b>${cart[k]}</b><button type="button" data-q="${k}" data-d="1" aria-label="+">+</button></div></div>`}).join("")+`<div class="tot"><span>${t.total}</span><b>${money(tot)} USD</b></div><button class="btn" type="button" id="go">${t.next}</button>`);
+  $("#go").onclick=()=>form(ids,tot)}
+function form(ids,tot){const t=T[L];
+  open(t.cart,`<label>${t.name}<input id="fn" autocomplete="name"></label><label>${t.phone}<input id="fp" type="tel" autocomplete="tel"></label><label>${t.addr}<textarea id="fa" rows="2" autocomplete="street-address"></textarea></label><p id="err" style="color:var(--pk);margin:0"></p><div class="tot"><span>${t.total}</span><b>${money(tot)} USD</b></div><button class="btn" type="button" id="mk">${t.make}</button>`);
+  $("#mk").onclick=()=>{const n=$("#fn").value.trim(),ph=$("#fp").value.trim(),a=$("#fa").value.trim();if(!n||!ph||!a){$("#err").textContent=t.need;return}
+    const msg="KINO SHIBIYA ORDER\n"+ids.map(k=>{const p=P.find(x=>x.id==k);return `• ${p.br} ${p.n} x${cart[k]} = ${money(p.p*cart[k])} USD`}).join("\n")+`\nTotal: ${money(tot)} USD\nName: ${n}\nPhone: ${ph}\nAddress: ${a}`;
+    open(t.cart,`<p style="margin:0;color:var(--mut)">${t.doneT}</p><div class="done">${esc(msg)}</div><div class="row"><button type="button" class="btn pu" id="cp">${t.copy}</button><a class="btn" href="https://t.me/${TG}">${t.tg}</a></div>`);
+    $("#cp").onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent=t.ok}catch(_){}}}}
+document.addEventListener("click",e=>{
+  const l=e.target.closest(".seg button");if(l){L=l.dataset.l;try{localStorage.setItem("kino-lang",L)}catch(_){}render();return}
+  const c=e.target.closest("#cats button");if(c){CAT=c.dataset.c;render();return}
+  const a=e.target.closest("[data-add]");if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;save();count();const o=a.textContent;if(a.classList.contains("add")){a.textContent="✓";setTimeout(()=>a.textContent="+",900)}else{a.textContent=T[L].added}if(a.hasAttribute("data-close"))setTimeout(()=>$("#dlg").close(),500);return}
+  const q=e.target.closest("[data-q]");if(q){const k=q.dataset.q;cart[k]=Math.max(0,(cart[k]||0)+ +q.dataset.d);if(!cart[k])delete cart[k];save();count();showCart();return}
+  const cl=e.target.closest("[data-close]");if(cl&&cl.tagName=="A"){$("#dlg").close()}
+  const o=e.target.closest("[data-open]");if(o){detail(o.dataset.open);return}
+  if(e.target.closest("#cartBtn")){showCart();return}
+  const tb=e.target.closest(".tabbar a");if(tb)document.querySelectorAll(".tabbar a,.tabbar button").forEach(x=>x.classList.toggle("on",x==tb));
+});
+$("#q").addEventListener("input",grid);
+render();
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol=="https:"&&!location.hostname.endsWith("claude.ai"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>
