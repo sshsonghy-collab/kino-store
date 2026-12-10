@@ -1,0 +1,9 @@
+{
+  "name": "kino-order-bot",
+  "version": "1.0.0",
+  "description": "Receives KINO SHIBIYA STORE orders with payment receipt photo and forwards them to Telegram",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}
