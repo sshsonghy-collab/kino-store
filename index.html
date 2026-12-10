@@ -114,8 +114,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{o
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
 .step{padding:20px;border-radius:26px}.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--y);color:#1a1400;font-size:19px;margin-bottom:12px;box-shadow:var(--sm)}
 .step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--mut);font-size:15px}
-.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);margin-top:28px}.pay h3{font-size:22px;color:var(--y)}.pay p{color:var(--mut);margin:8px 0 0}.pay .pnote{font-size:14px}.pay img{width:100%;border-radius:22px;box-shadow:var(--sm);background:#fff}
-@media(max-width:700px){.pay{grid-template-columns:1fr}.pay img{max-width:300px;margin:0 auto}}
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);margin-top:28px}.pay h3{font-size:22px;color:var(--y)}.pay p{color:var(--mut);margin:8px 0 0}.pay .pnote{font-size:14px}.pay img{width:100%;border-radius:22px;box-shadow:var(--sm);background:#fff}
+@media(max-width:700px){.pay{grid-template-columns:1fr}.pay img{max-width:440px;margin:0 auto}}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band" id="how"><div class="wrap"><h2 data-i="hTitle"></h2><div class="steps" id="steps"></div>
@@ -231,7 +231,7 @@ function form(ids,tot){const t=T[L];
   open(t.cart,`<label>${t.name}<input id="fn" autocomplete="name"></label><label>${t.phone}<input id="fp" type="tel" autocomplete="tel"></label><label>${t.addr}<textarea id="fa" rows="2" autocomplete="street-address"></textarea></label><p id="err" style="color:var(--pk);margin:0"></p><div class="tot"><span>${t.total}</span><b>${money(tot)} USD</b></div><button class="btn" type="button" id="mk">${t.make}</button>`);
   $("#mk").onclick=()=>{const n=$("#fn").value.trim(),ph=$("#fp").value.trim(),a=$("#fa").value.trim();if(!n||!ph||!a){$("#err").textContent=t.need;return}
     const msg="KINO SHIBIYA ORDER\n"+ids.map(k=>{const p=P.find(x=>x.id==k);return `• ${p.br} ${p.n} x${cart[k]} = ${money(p.p*cart[k])} USD`}).join("\n")+`\nTotal: ${money(tot)} USD\nPayment: KHQR Maybank\nName: ${n}\nPhone: ${ph}\nAddress: ${a}`;
-    open(t.cart,`<p style="margin:0;color:var(--mut)">${t.doneT}</p><div class="done">${esc(msg)}</div><p style="margin:0;color:var(--y)">${t.payQ}</p><img src="pay-qr.jpg" alt="KHQR" style="width:100%;max-width:280px;margin:0 auto;border-radius:20px;background:#fff"><div class="row"><button type="button" class="btn pu" id="cp">${t.copy}</button><a class="btn" href="https://t.me/${TG}">${t.tg}</a></div>`);
+    open(t.cart,`<p style="margin:0;color:var(--mut)">${t.doneT}</p><div class="done">${esc(msg)}</div><p style="margin:0;color:var(--y)">${t.payQ}</p><img src="pay-qr.jpg" alt="KHQR" style="width:100%;max-width:420px;margin:0 auto;border-radius:20px;background:#fff"><div class="row"><button type="button" class="btn pu" id="cp">${t.copy}</button><a class="btn" href="https://t.me/${TG}">${t.tg}</a></div>`);
     $("#cp").onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent=t.ok}catch(_){}}}}
 document.addEventListener("click",e=>{
   const l=e.target.closest(".seg button");if(l){L=l.dataset.l;try{localStorage.setItem("kino-lang",L)}catch(_){}render();return}
