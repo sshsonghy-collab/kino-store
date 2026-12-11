@@ -14,7 +14,7 @@
    PICTURE: the shop's own logo girl set in a raised box, with soft extruded bottles
    COLOUR/TYPE: charcoal #1e1f22, shop yellow #fecd04, white ink, brown #5a3416; Kantumruy Pro
    LAYOUT: header, hero, pill categories + raised product boxes, steps, contact, bottom tab bar + cart */
-:root{color-scheme:dark;--bg:#1e1f22;--ink:#f5f2e8;--mut:#a3a095;--hi:#2b2c30;--lo:#111214;--y:#fecd04;--y2:#ffe36b;--yd:#a88500;--br:#5a3416;--pk:#ff6b8f;--up:#3ccf8a;
+:root{color-scheme:dark;--bg:#1e1f22;--ink:#f5f2e8;--mut:#a3a095;--hi:#2b2c30;--lo:#111214;--y:#fecd04;--on:#1a1400;--y2:#ffe36b;--yd:#a88500;--br:#5a3416;--pk:#ff6b8f;--up:#3ccf8a;
 --out:9px 9px 20px var(--lo),-9px -9px 20px var(--hi);--sm:5px 5px 12px var(--lo),-5px -5px 12px var(--hi);--in:inset 4px 4px 9px var(--lo),inset -4px -4px 9px var(--hi)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Kantumruy Pro","Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
@@ -23,13 +23,31 @@ body.ja{font-family:"Noto Sans JP","Kantumruy Pro",system-ui,sans-serif}
 h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3.2vw,34px)}
 button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--y);outline-offset:3px}
 .box{background:var(--bg);border-radius:30px;box-shadow:var(--out)}
-.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--y);color:#1a1400;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sm);transition:transform .12s}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--y);color:var(--on);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:var(--sm);transition:transform .12s}
 .btn:active{transform:scale(.97)}
 .btn.soft{background:var(--bg);color:var(--ink);box-shadow:var(--sm)}.btn.soft:active{box-shadow:var(--in)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+<style id="wada-themes">
+html.t-ume{color-scheme:light;--bg:#E5DAC3;--ink:#4A1F36;--mut:#86697A;--hi:#FAF3E3;--lo:#C4B699;--y:#9E3E6F;--y2:#C77FA3;--yd:#7A2C54;--br:#4A1F36;--pk:#C7570F;--up:#C7570F;--on:#FFFFFF}
+html.t-ume .badge,html.t-ume .cnt{background:#C7570F;color:#fff}
+html.t-ume .stats b{color:#C7570F}
+html.t-ume .lg{background:#C7570F}
+html.t-ume .tabbar{background:rgba(229,218,195,.95)}
+html.t-sage{color-scheme:light;--bg:#DDD4B2;--ink:#2F3B2D;--mut:#6B725D;--hi:#F1EACB;--lo:#B7AD8A;--y:#5F8C6D;--y2:#92B59C;--yd:#466B52;--br:#2F3B2D;--pk:#C48463;--up:#5F8C6D;--on:#FFFFFF}
+html.t-sage .badge,html.t-sage .cnt{background:#D6A98B;color:#3A2418}
+html.t-sage .stats b{color:#B07A57}
+html.t-sage .lg{background:#D6A98B}
+html.t-sage .tabbar{background:rgba(221,212,178,.95)}
+html.t-ume dialog,html.t-sage dialog{box-shadow:0 30px 80px rgba(60,40,30,.35)}
+#thm{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:9999;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--sm)}
+#thm button{border:0;border-radius:999px;min-height:36px;padding:0 12px;background:none;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
+#thm button[aria-pressed=true]{background:var(--y);color:var(--on)}
+body{padding-top:56px}
+</style></head>
+<body><div id="thm" role="group" aria-label="Theme"><button data-t="">🟡 ដើម</button><button data-t="t-ume">🌺 Ume</button><button data-t="t-sage">🍵 Sage</button></div>
+<script>(function(){var M={"":"#1e1f22","t-ume":"#E5DAC3","t-sage":"#DDD4B2"};function set(t){document.documentElement.className=t;document.querySelectorAll('#thm button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[t];try{localStorage.setItem('kino-theme2',t)}catch(e){}}
+document.querySelectorAll('#thm button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});var s="t-ume";try{var v=localStorage.getItem('kino-theme2');if(v!==null&&v in M)s=v}catch(e){}set(s)})();</script>
 
 <style>
 .top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -39,7 +57,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{o
 .pill{padding:6px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--sm);color:var(--up);font-weight:600;font-size:15px}
 .seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--in)}
 .seg button{min-height:40px;min-width:50px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
-.seg button[aria-pressed=true]{background:var(--y);color:#1a1400;box-shadow:3px 3px 8px var(--lo)}
+.seg button[aria-pressed=true]{background:var(--y);color:var(--on);box-shadow:3px 3px 8px var(--lo)}
 @media(max-width:560px){.pill{display:none}}
 </style>
 <header class="band top" id="top" style="padding-bottom:6px"><div class="wrap">
@@ -89,17 +107,17 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{o
 .search{width:100%;max-width:360px;min-height:48px;padding:8px 20px;border-radius:999px;border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink);font-size:16px}
 .cats{display:flex;gap:6px;padding:6px;border-radius:999px;box-shadow:var(--in);overflow-x:auto;margin:22px 0 26px;width:max-content;max-width:100%}
 .cats button{flex:none;min-height:42px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600}
-.cats button[aria-pressed=true]{background:var(--y);color:#1a1400;box-shadow:3px 3px 8px var(--lo)}
+.cats button[aria-pressed=true]{background:var(--y);color:var(--on);box-shadow:3px 3px 8px var(--lo)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px}
 .card{padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:transform .2s}
 .card:hover{transform:translateY(-3px)}
 .ph2{border-radius:24px;aspect-ratio:1;display:grid;place-items:center;position:relative;background:var(--bg)!important;box-shadow:var(--in)}
 .ph2 svg{width:58%;height:58%;filter:drop-shadow(6px 6px 8px var(--lo))}
-.badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--y);color:#1a1400}
+.badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--y);color:var(--on)}
 .br{font-size:13px;color:var(--mut)}.card h3{font-size:17px;font-weight:600;line-height:1.3}
 .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 .pr b{font-size:24px;color:var(--y);white-space:nowrap}.pr b small{font-size:13px;margin-inline-start:3px;color:var(--mut)}
-.add{width:46px;height:46px;border-radius:50%;border:0;background:var(--y);color:#1a1400;font-size:24px;font-weight:700;line-height:1;box-shadow:var(--sm)}
+.add{width:46px;height:46px;border-radius:50%;border:0;background:var(--y);color:var(--on);font-size:24px;font-weight:700;line-height:1;box-shadow:var(--sm)}
 .add:active{transform:scale(.94)}
 .empty{color:var(--mut)}.note{font-size:13px;color:var(--mut);margin-top:18px}
 </style>
@@ -112,7 +130,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}:focus-visible{o
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
-.step{padding:20px;border-radius:26px}.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--y);color:#1a1400;font-size:19px;margin-bottom:12px;box-shadow:var(--sm)}
+.step{padding:20px;border-radius:26px}.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--y);color:var(--on);font-size:19px;margin-bottom:12px;box-shadow:var(--sm)}
 .step h3{font-size:17px;margin-bottom:4px}.step p{margin:0;color:var(--mut);font-size:15px}
 .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px;align-items:center;padding:clamp(20px,3vw,32px);margin-top:28px}.pay h3{font-size:22px;color:var(--y)}.pay p{color:var(--mut);margin:8px 0 0}.pay .pnote{font-size:14px}.pay img{width:100%;border-radius:22px;box-shadow:var(--sm);background:#fff}
 @media(max-width:700px){.pay{grid-template-columns:1fr}.pay img{max-width:440px;margin:0 auto}}
@@ -142,7 +160,7 @@ footer{padding:8px 16px 24px;color:var(--mut);font-size:14px;text-align:center}
 .tabbar a,.tabbar button{display:grid;justify-items:center;gap:2px;padding:6px 0;border:0;background:none;border-radius:24px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:500;position:relative}
 .tabbar .on{color:var(--y);box-shadow:var(--in)}
 .tabbar svg{width:24px;height:24px}
-.cnt{position:absolute;top:2px;right:calc(50% - 22px);min-width:20px;height:20px;border-radius:10px;background:var(--y);color:#1a1400;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;font-style:normal}
+.cnt{position:absolute;top:2px;right:calc(50% - 22px);min-width:20px;height:20px;border-radius:10px;background:var(--y);color:var(--on);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;font-style:normal}
 .cnt:empty{display:none}
 </style>
 <nav class="tabbar" id="tb">
