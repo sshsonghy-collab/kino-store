@@ -40,12 +40,14 @@ html.t-sage .stats b{color:#B07A57}
 html.t-sage .lg{background:#D6A98B}
 html.t-sage .tabbar{background:rgba(221,212,178,.95)}
 html.t-ume dialog,html.t-sage dialog{box-shadow:0 30px 80px rgba(60,40,30,.35)}
-#thm{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:9999;display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--sm)}
+#topbar{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:9999;display:flex;gap:8px;align-items:center}
+#shrSite{width:46px;height:46px;border-radius:50%;border:0;background:var(--y);color:var(--on);display:grid;place-items:center;box-shadow:var(--sm);cursor:pointer;flex:none}#shrSite:active{transform:scale(.94)}
+#thm{display:flex;gap:4px;padding:5px;border-radius:999px;background:var(--bg);box-shadow:var(--sm)}
 #thm button{border:0;border-radius:999px;min-height:36px;padding:0 12px;background:none;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
 #thm button[aria-pressed=true]{background:var(--y);color:var(--on)}
 body{padding-top:56px}
 </style></head>
-<body><div id="thm" role="group" aria-label="Theme"><button data-t="">🟡 ដើម</button><button data-t="t-ume">🌺 Ume</button><button data-t="t-sage">🍵 Sage</button></div>
+<body><div id="topbar"><div id="thm" role="group" aria-label="Theme"><button data-t="">🟡 ដើម</button><button data-t="t-ume">🌺 Ume</button><button data-t="t-sage">🍵 Sage</button></div><button id="shrSite" type="button" aria-label="Share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>
 <script>(function(){var M={"":"#1e1f22","t-ume":"#E5DAC3","t-sage":"#DDD4B2"};function set(t){document.documentElement.className=t;document.querySelectorAll('#thm button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});var m=document.querySelector('meta[name=theme-color]');if(m)m.content=M[t];try{localStorage.setItem('kino-theme2',t)}catch(e){}}
 document.querySelectorAll('#thm button').forEach(function(b){b.onclick=function(){set(b.dataset.t)}});var s="t-ume";try{var v=localStorage.getItem('kino-theme2');if(v!==null&&v in M)s=v}catch(e){}set(s)})();</script>
 
@@ -332,6 +334,36 @@ async function drawOrder(o){const t=T[L];
   x.font=`400 32px ${F}`;addr.forEach((ln,i)=>x.fillText((i?"    ":"📍 ")+ln,60,y+165+i*44));
   y=H-60;x.fillStyle="#9E3E6F";x.font=`600 30px ${F}`;x.textAlign="center";x.fillText("Telegram @"+TG+" · 096 966 6268",W/2,y);
   return await new Promise(r=>c.toBlob(r,"image/png"))}
+const SITE="https://kino-shibiya.onrender.com";
+const SHX={"km": {"shT": "ចែករំលែក Website", "shTip": "ស្កេន QR ដើម្បីមើល និងកុម្ម៉ង់ផលិតផល", "shBtn": "📤 ចែករំលែក", "shSave": "💾 រក្សាទុករូប", "shCopy": "🔗 ចម្លង Link", "shCopied": "✓ បានចម្លង"}, "en": {"shT": "Share our website", "shTip": "Scan the QR to browse and order", "shBtn": "📤 Share", "shSave": "💾 Save photo", "shCopy": "🔗 Copy link", "shCopied": "✓ Copied"}, "ja": {"shT": "サイトをシェア", "shTip": "QRを読み取って商品を見る・注文する", "shBtn": "📤 シェア", "shSave": "💾 画像を保存", "shCopy": "🔗 リンクをコピー", "shCopied": "✓ コピーしました"}};for(const l in SHX)Object.assign(T[l],SHX[l]);
+async function drawShare(){const t=T[L],F='"Kantumruy Pro","Noto Sans JP",sans-serif';
+  try{await document.fonts.load('700 40px "Kantumruy Pro"')}catch(_){}
+  const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+  const [logo,qr]=await Promise.all([ld("logo.png"),ld("qr.png")]);
+  const W=1080,H=1350,c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=H;
+  x.fillStyle="#F3EBDA";x.fillRect(0,0,W,H);
+  x.fillStyle="#9E3E6F";x.fillRect(0,0,W,250);x.fillStyle="#C7570F";x.fillRect(0,244,W,8);
+  if(logo){x.save();x.beginPath();x.roundRect(60,45,160,160,30);x.clip();const sw=logo.width*.9;x.drawImage(logo,logo.width*.05,logo.height*.03,sw,sw,60,45,160,160);x.restore()}
+  x.fillStyle="#FFFFFF";x.font=`700 56px ${F}`;x.fillText("KINO SHIBIYA STORE",250,118);
+  x.font=`500 34px ${F}`;x.fillText("キノシビヤ · Health & Beauty",250,172);
+  x.font=`500 30px ${F}`;x.fillText("100% Genuine Japanese products",250,218);
+  x.fillStyle="#FFFFFF";x.beginPath();x.roundRect(220,320,640,640,40);x.fill();x.strokeStyle="#9E3E6F";x.lineWidth=6;x.stroke();
+  if(qr)x.drawImage(qr,250,350,580,580);
+  x.textAlign="center";x.fillStyle="#4A1F36";x.font=`700 44px ${F}`;x.fillText(t.shTip,W/2,1050);
+  x.fillStyle="#C7570F";x.font=`600 38px ${F}`;x.fillText(SITE.replace("https://",""),W/2,1115);
+  x.fillStyle="#9E3E6F";x.beginPath();x.roundRect(60,1180,W-120,110,28);x.fill();
+  x.fillStyle="#FFFFFF";x.font=`600 36px ${F}`;x.fillText("Telegram @"+TG+" · 096 966 6268",W/2,1248);x.textAlign="left";
+  return await new Promise(r=>c.toBlob(r,"image/png"))}
+async function showShare(){const t=T[L];
+  open(t.shT,`<img id="shImg" alt="QR" style="width:100%;border-radius:20px;box-shadow:var(--sm);background:#fff;min-height:200px"><button class="btn" type="button" id="shGo">${t.shBtn}</button><div class="row"><a class="btn soft" id="shDl" download="KINO-SHIBIYA-QR.png">${t.shSave}</a><button class="btn soft" type="button" id="shCp">${t.shCopy}</button></div>`);
+  const blob=await drawShare(),file=new File([blob],"KINO-SHIBIYA-QR.png",{type:"image/png"}),u=URL.createObjectURL(blob);
+  $("#shImg").src=u;$("#shDl").href=u;
+  $("#shGo").onclick=async()=>{const txt="KINO SHIBIYA STORE "+SITE;
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:txt});return}
+      if(navigator.share){await navigator.share({title:"KINO SHIBIYA STORE",text:txt,url:SITE});return}}catch(e){if(e.name=="AbortError")return}
+    $("#shDl").click()};
+  $("#shCp").onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$("#shCp").textContent=t.shCopied}catch(_){prompt("",SITE)}}}
+document.getElementById("shrSite").onclick=showShare;
 document.addEventListener("click",e=>{
   const l=e.target.closest(".seg button");if(l){L=l.dataset.l;try{localStorage.setItem("kino-lang",L)}catch(_){}render();return}
   const c=e.target.closest("#cats button");if(c){CAT=c.dataset.c;render();return}
