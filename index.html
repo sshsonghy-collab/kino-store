@@ -312,23 +312,23 @@ async function drawOrder(o){const t=T[L];
   const addr=wrap(o.a,880,`400 32px ${F}`);
   const H=300+rows.reduce((h,r)=>h+r.l.length*46+34,0)+40+150+165+addr.length*44+110;
   c.width=W;c.height=H;
-  x.fillStyle="#1e1f22";x.fillRect(0,0,W,H);
-  x.fillStyle="#fecd04";x.fillRect(0,0,W,230);
+  x.fillStyle="#F3EBDA";x.fillRect(0,0,W,H);
+  x.fillStyle="#9E3E6F";x.fillRect(0,0,W,230);x.fillStyle="#C7570F";x.fillRect(0,224,W,8);
   if(logo){x.save();x.beginPath();x.roundRect(60,40,150,150,28);x.clip();const sw=logo.width*.9;x.drawImage(logo,logo.width*.05,logo.height*.03,sw,sw,60,40,150,150);x.restore()}
-  x.fillStyle="#3a1f0a";x.font=`700 54px ${F}`;x.fillText("KINO SHIBIYA STORE",240,105);
+  x.fillStyle="#FFFFFF";x.font=`700 54px ${F}`;x.fillText("KINO SHIBIYA STORE",240,105);
   x.font=`500 32px ${F}`;x.fillText("キノシビヤ · Health & Beauty",240,155);
   x.font=`600 30px ${F}`;x.fillText(`${t.ordNo} #${o.oid}`,240,200);
-  let y=300;x.fillStyle="#a3a095";x.font=`400 28px ${F}`;x.fillText(new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}),60,y-20);
-  for(const r of rows){x.fillStyle="#f5f2e8";x.font=`500 34px ${F}`;r.l.forEach((ln,i)=>x.fillText(ln,60,y+30+i*46));
-    x.fillStyle="#a3a095";x.font=`400 30px ${F}`;x.fillText("x"+r.q,720,y+30);
-    x.fillStyle="#fecd04";x.font=`700 34px ${F}`;x.textAlign="right";x.fillText(r.s,W-60,y+30);x.textAlign="left";
-    y+=r.l.length*46+34;x.fillStyle="#2b2c30";x.fillRect(60,y-12,W-120,2)}
-  y+=40;x.fillStyle="#fecd04";x.beginPath();x.roundRect(60,y,W-120,90,24);x.fill();
-  x.fillStyle="#1a1400";x.font=`700 40px ${F}`;x.fillText(t.total,95,y+60);x.textAlign="right";x.fillText(o.tot,W-95,y+60);x.textAlign="left";
-  y+=150;x.fillStyle="#a3a095";x.font=`400 28px ${F}`;x.fillText(t.cust,60,y);
-  x.fillStyle="#f5f2e8";x.font=`600 36px ${F}`;x.fillText("👤 "+o.n,60,y+55);x.fillText("📞 "+o.ph,60,y+110);
+  let y=300;x.fillStyle="#86697A";x.font=`400 28px ${F}`;x.fillText(new Date().toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}),60,y-20);
+  for(const r of rows){x.fillStyle="#4A1F36";x.font=`500 34px ${F}`;r.l.forEach((ln,i)=>x.fillText(ln,60,y+30+i*46));
+    x.fillStyle="#86697A";x.font=`400 30px ${F}`;x.fillText("x"+r.q,720,y+30);
+    x.fillStyle="#C7570F";x.font=`700 34px ${F}`;x.textAlign="right";x.fillText(r.s,W-60,y+30);x.textAlign="left";
+    y+=r.l.length*46+34;x.fillStyle="#D9CBAE";x.fillRect(60,y-12,W-120,2)}
+  y+=40;x.fillStyle="#9E3E6F";x.beginPath();x.roundRect(60,y,W-120,90,24);x.fill();
+  x.fillStyle="#FFFFFF";x.font=`700 40px ${F}`;x.fillText(t.total,95,y+60);x.textAlign="right";x.fillText(o.tot,W-95,y+60);x.textAlign="left";
+  y+=150;x.fillStyle="#86697A";x.font=`400 28px ${F}`;x.fillText(t.cust,60,y);
+  x.fillStyle="#4A1F36";x.font=`600 36px ${F}`;x.fillText("👤 "+o.n,60,y+55);x.fillText("📞 "+o.ph,60,y+110);
   x.font=`400 32px ${F}`;addr.forEach((ln,i)=>x.fillText((i?"    ":"📍 ")+ln,60,y+165+i*44));
-  y=H-60;x.fillStyle="#fecd04";x.font=`600 30px ${F}`;x.textAlign="center";x.fillText("Telegram @"+TG+" · 096 966 6268",W/2,y);
+  y=H-60;x.fillStyle="#9E3E6F";x.font=`600 30px ${F}`;x.textAlign="center";x.fillText("Telegram @"+TG+" · 096 966 6268",W/2,y);
   return await new Promise(r=>c.toBlob(r,"image/png"))}
 document.addEventListener("click",e=>{
   const l=e.target.closest(".seg button");if(l){L=l.dataset.l;try{localStorage.setItem("kino-lang",L)}catch(_){}render();return}
