@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <title>KINO SHIBIYA · គណនាតម្លៃលក់</title>
 <meta name="theme-color" content="#1e1f22">
-<link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1e1f22;--ink:#f5f2e8;--mut:#a3a095;--hi:#2b2c30;--lo:#111214;--y:#fecd04;--on:#1a1400;--pk:#ff6b8f;
@@ -23,12 +22,18 @@ button{margin-top:16px;width:100%;min-height:50px;border-radius:999px;border:0;b
 button:disabled{opacity:.6}
 .err{min-height:22px;margin-top:12px;color:var(--pk);font-size:14px}
 </style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="គណនា KINO">
 </head>
 <body>
 <form class="box" id="f" autocomplete="off">
   <div class="lock">🔒</div>
   <h1>គណនាតម្លៃលក់</h1>
-  <p>សូមបញ្ចូលលេខសម្ងាត់ដើម្បីចូលប្រើ</p>
+  <p>សូមបញ្ចូលលេខសម្ងាត់ (ម្តងគត់ លើទូរស័ព្ទនេះ)</p>
   <input id="pw" type="password" placeholder="លេខសម្ងាត់" required autofocus>
   <button id="go" type="submit">ចូល</button>
   <div class="err" id="err"></div>
@@ -42,17 +47,31 @@ async function unlock(pw){
   const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(P.i)}, key, b64(P.c));
   return new TextDecoder().decode(pt);
 }
+const KEY = "kino-calc-pw";
+function openCalc(html){ document.open(); document.write(html); document.close(); }
 document.getElementById("f").addEventListener("submit", async e => {
   e.preventDefault();
   const btn = document.getElementById("go"), err = document.getElementById("err");
+  const pw = document.getElementById("pw").value;
   btn.disabled = true; err.textContent = "";
   try {
-    const html = await unlock(document.getElementById("pw").value);
-    document.open(); document.write(html); document.close();
+    const html = await unlock(pw);
+    try { localStorage.setItem(KEY, pw); } catch (x) {}
+    openCalc(html);
   } catch (x) {
     btn.disabled = false; err.textContent = "លេខសម្ងាត់មិនត្រឹមត្រូវ";
   }
 });
+// remembered password: unlock automatically on this device
+(async () => {
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (x) {}
+  if (!saved) return;
+  document.getElementById("go").disabled = true;
+  try { openCalc(await unlock(saved)); }
+  catch (x) { try { localStorage.removeItem(KEY); } catch (y) {} document.getElementById("go").disabled = false; }
+})();
 </script>
+<script>if("serviceWorker"in navigator&&location.protocol=="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
